@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="An independent application work sample connecting Bitcoin protocol judgment, regulated custody product work, and customer experience.">
+  <title>Protocols to People — Application Work Sample</title>
+  <style>
+    @font-face { font-family: Elza; src: url("https://foundation.xyz/fonts/Elza-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: Elza; src: url("https://foundation.xyz/fonts/Elza-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: Elza; src: url("https://foundation.xyz/fonts/Elza-Semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    :root {
+      color-scheme: dark;
+      --black: #090909;
+      --panel: #151515;
+      --panel-2: #1d1b1a;
+      --text: #f3f1ed;
+      --soft: #c4c0bb;
+      --muted: #918c86;
+      --line: #383431;
+      --copper: #bd8977;
+      --copper-bright: #d7a28e;
+      --font: Elza, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--black); color: var(--text); font-family: var(--font); font-weight: 400; }
+    a { color: inherit; text-decoration-color: var(--copper); text-underline-offset: 4px; }
+    a:hover, a:focus-visible { color: var(--copper-bright); }
+    .skip { position: absolute; left: -999px; top: 8px; z-index: 20; padding: 10px 14px; background: var(--text); color: var(--black); }
+    .skip:focus { left: 12px; }
+    .shell { width: min(1040px, calc(100% - 48px)); margin: 0 auto; }
+    header { min-height: 70px; border-bottom: 1px solid #252321; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .wordmark { font-size: 13px; letter-spacing: .01em; }
+    .wordmark span { color: var(--copper-bright); }
+    nav { display: flex; gap: 27px; align-items: center; }
+    nav a { color: var(--soft); text-decoration: none; font-size: 12px; }
+    .label { color: var(--copper-bright); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: end; padding: 98px 0 90px; }
+    h1 { font-size: clamp(56px, 8vw, 94px); font-weight: 500; line-height: .96; letter-spacing: -.065em; margin: 22px 0; max-width: 700px; }
+    h1 span { color: var(--copper-bright); }
+    .intro { color: var(--soft); font-size: 17px; line-height: 1.65; max-width: 620px; margin: 0; }
+    .hero-panel { border: 1px solid var(--line); background: linear-gradient(145deg, #1a1918, #111); padding: 25px; position: relative; overflow: hidden; min-height: 235px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-panel::after { content: ""; position: absolute; right: -85px; top: -110px; width: 210px; height: 210px; border-radius: 50%; border: 1px solid rgba(215,162,142,.45); box-shadow: 0 0 0 22px rgba(215,162,142,.06), 0 0 0 46px rgba(215,162,142,.035); }
+    .hero-panel blockquote { position: relative; z-index: 1; margin: 44px 0; font-size: 27px; line-height: 1.24; letter-spacing: -.025em; max-width: 360px; }
+    .hero-panel small { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+    .signal { border-block: 1px solid #3b2a25; background: #171311; }
+    .signal .shell { min-height: 48px; display: flex; gap: 18px; align-items: center; justify-content: space-between; color: var(--copper-bright); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    section { padding: 76px 0; border-bottom: 1px solid #292624; }
+    .section-head { display: grid; grid-template-columns: 180px 1fr; gap: 30px; margin-bottom: 33px; }
+    h2 { margin: 0; max-width: 760px; font-size: clamp(34px, 5vw, 53px); font-weight: 500; line-height: 1.04; letter-spacing: -.045em; }
+    .deck { max-width: 660px; margin: 15px 0 0; color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    article.card { padding: 23px; border: 1px solid var(--line); background: var(--panel); min-height: 245px; display: flex; flex-direction: column; }
+    .card-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    h3 { font-weight: 500; letter-spacing: -.025em; }
+    .card h3 { margin: 34px 0 10px; font-size: 25px; line-height: 1.12; }
+    .card p { margin: 0 0 22px; color: var(--soft); font-size: 13px; line-height: 1.6; }
+    .card-link { margin-top: auto; font-size: 11px; }
+    .research { background: var(--panel); border: 1px solid var(--line); padding: 29px; display: grid; grid-template-columns: 1fr .85fr; gap: 35px; }
+    .research h3 { font-size: clamp(27px, 4vw, 40px); line-height: 1.06; margin: 17px 0; }
+    .research p { color: var(--soft); font-size: 13px; line-height: 1.65; }
+    .credit { border-top: 1px solid var(--line); padding-top: 13px; color: var(--copper-bright) !important; font: 10px/1.5 var(--mono) !important; text-transform: uppercase; }
+    .steps { border-left: 1px solid var(--line); padding-left: 26px; display: flex; flex-direction: column; justify-content: center; }
+    .step { display: grid; grid-template-columns: 34px 1fr; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .step:last-child { border-bottom: 0; }
+    .step b { color: var(--copper-bright); font: 10px var(--mono); padding-top: 4px; }
+    .step strong { display: block; font-size: 17px; font-weight: 500; margin-bottom: 3px; }
+    .step span { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .work { border-top: 1px solid var(--line); }
+    .work-row { display: grid; grid-template-columns: 42px 230px 1fr; gap: 17px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .work-row .num { color: var(--copper-bright); font: 10px var(--mono); padding-top: 4px; }
+    .work-row h3 { font-size: 17px; margin: 0; }
+    .work-row p { margin: 0; color: var(--soft); font-size: 12px; line-height: 1.6; }
+    .bridge { margin-top: 25px; padding: 22px; background: #151312; border: 1px solid #352b27; }
+    .bridge h3 { margin: 0 0 15px; font-size: 19px; }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .flow div { padding: 12px; min-height: 78px; background: #211b18; }
+    .flow small { display: block; color: var(--copper-bright); font: 9px var(--mono); margin-bottom: 8px; }
+    .flow strong { font-size: 12px; font-weight: 500; }
+    .bridge p { color: var(--muted); font-size: 11px; line-height: 1.55; margin: 14px 0 0; }
+    .fit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .fit article { padding: 18px; background: var(--panel); border-top: 1px solid var(--copper); }
+    .fit h3 { margin: 12px 0 7px; font-size: 19px; }
+    .fit p { margin: 0; color: var(--soft); font-size: 12px; line-height: 1.6; }
+    .honesty { margin-top: 22px; display: grid; grid-template-columns: 180px 1fr; gap: 25px; padding: 19px 22px; border-left: 2px solid var(--copper); background: #171412; }
+    .honesty strong { font: 10px var(--mono); color: var(--copper-bright); text-transform: uppercase; letter-spacing: .08em; }
+    .honesty p { margin: 0; color: var(--soft); font-size: 12px; line-height: 1.6; }
+    .sources { display: flex; justify-content: space-between; gap: 20px; padding-top: 21px; color: var(--muted); font: 9px/1.7 var(--mono); }
+    .sources a { color: var(--soft); }
+    .disclaimer { color: var(--muted); font: 9px/1.6 var(--mono); max-width: 820px; margin: 14px 0 0; }
+    footer { display: flex; justify-content: space-between; gap: 15px; padding: 25px 0 42px; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+    @media (max-width: 760px) {
+      .hero, .section-head, .research { grid-template-columns: 1fr; }
+      .hero { padding: 60px 0; gap: 27px; }
+      .hero-panel { min-height: 200px; }
+      section { padding: 56px 0; }
+      .section-head { gap: 12px; }
+      .steps { border-left: 0; border-top: 1px solid var(--line); padding: 12px 0 0; }
+      .fit { grid-template-columns: 1fr; gap: 9px; }
+      .honesty { grid-template-columns: 1fr; gap: 8px; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .flow div:last-child { grid-column: span 2; }
+    }
+    @media (max-width: 540px) {
+      .shell { width: calc(100% - 32px); }
+      header { min-height: 60px; }
+      nav { gap: 12px; }
+      nav a { font-size: 10px; }
+      .wordmark { font-size: 11px; }
+      h1 { font-size: clamp(52px, 15vw, 70px); }
+      .intro { font-size: 15px; }
+      .signal .shell { justify-content: flex-start; flex-wrap: wrap; padding: 12px 0; gap: 9px 16px; }
+      .cards { grid-template-columns: 1fr; }
+      article.card { min-height: 220px; }
+      .work-row { grid-template-columns: 24px 1fr; gap: 8px 12px; }
+      .work-row p { grid-column: 2; }
+      .sources, footer { display: block; }
+      footer span { display: block; margin-top: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <header>
+      <div class="wordmark">Independent application <span>／</span> selected work</div>
+      <nav aria-label="Page sections"><a href="#talks">Talks</a><a href="#research">Research</a><a href="#product">Product</a></nav>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div>
+          <div class="label">Bitcoin · custody · customer experience</div>
+          <h1>Make the complex<br>feel <span>clear.</span></h1>
+          <p class="intro">Work at the edges of Bitcoin protocols, regulated custody, and product decisions—then make the result useful to customers and the teams who serve them.</p>
+        </div>
+        <aside class="hero-panel">
+          <div class="label">A principle for self-custody</div>
+          <blockquote>Security only works when people understand what to do next.</blockquote>
+          <small>Evidence first · clear choices · human control</small>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <div class="signal"><div class="shell"><span>Bitcoin protocol fluency</span><span>Regulated product rigor</span><span>AI with human boundaries</span></div></div>
+  <div class="shell">
+    <section id="talks">
+      <div class="section-head"><div class="label">01 / Public communication</div><div><h2>Protocol ideas, connected to custody and security.</h2><p class="deck">Public talks and conversations exploring how Bitcoin design choices can change practical security for users and institutions.</p></div></div>
+      <div class="cards">
+        <article class="card"><div class="card-meta"><span>OP_NEXT · 2025</span><span>Bitcoin / vaults</span></div><h3>Scaling Bitcoin L1 With Vaults</h3><p>Vaults as a base-layer security capability: time-delayed withdrawals and a recovery path after private-key compromise.</p><a class="card-link" href="https://www.youtube.com/watch?v=HMOSIujbfUo" target="_blank" rel="noopener noreferrer">Watch the talk ↗</a></article>
+        <article class="card"><div class="card-meta"><span>bitcoin++ · Durham · 2025</span><span>Covenants / CTV</span></div><h3>Covenant Soft Forks</h3><p>An overview of institutional custody technology and how opcodes such as CTV could improve security.</p><a class="card-link" href="https://btcpp.dev/whois/sean-ryan" target="_blank" rel="noopener noreferrer">View event listing ↗</a></article>
+      </div>
+      <div class="sources"><span>Also in conversation</span><span><a href="https://blockspace.media/podcast/op_vault-a-custodians-perspective/" target="_blank" rel="noopener noreferrer">OP_VAULT, A Custodian’s Perspective</a> · <a href="https://blockspace.media/podcast/scaling-the-bitcoin-l1-with-vaults-w-sean-ryan" target="_blank" rel="noopener noreferrer">Scaling Bitcoin L1 With Vaults</a> — Blockspace</span></div>
+    </section>
+    <section id="research">
+      <div class="section-head"><div class="label">02 / Research</div><div><h2>How can ownership survive a cryptographic transition?</h2><p class="deck">A post-quantum migration paper about proving control and changing signing authority without exposing the secret behind ownership.</p></div></div>
+      <article class="research">
+        <div><div class="label">Anchorage Digital · March 2026</div><h3>Post-Quantum Key Migration via Zero-Knowledge Proofs of Hash Preimage Knowledge</h3><p>The paper formalizes a “turnstile” mechanism for migrating hash-committed accounts to post-quantum signing rules using a zero-knowledge proof and deterministic key derivation.</p><p class="credit">Co-author / reviewer · contribution was review, not cryptographic design.</p><a href="https://learn.anchorage.com/Anchorage-Digital-Quantum-Turnstile-Merged.pdf" target="_blank" rel="noopener noreferrer">Read the public paper ↗</a></div>
+        <div class="steps" aria-label="High-level migration concept"><div class="step"><b>01</b><div><strong>Prove ownership</strong><span>Demonstrate knowledge of the existing secret without revealing it.</span></div></div><div class="step"><b>02</b><div><strong>Derive a new key</strong><span>Use deterministic derivation inside the proof.</span></div></div><div class="step"><b>03</b><div><strong>Migrate authority</strong><span>Change signing rules while keeping the secret private.</span></div></div></div>
+      </article>
+    </section>
+    <section id="product">
+      <div class="section-head"><div class="label">03 / Product experience</div><div><h2>Technical diligence before customer exposure.</h2><p class="deck">Protocol Specialist, Member of Product · Anchorage Digital · August 2024–October 2026</p></div></div>
+      <div class="work">
+        <article class="work-row"><span class="num">A</span><h3>Asset support</h3><p>Owned ERC-20 asset support from demand assessment and technical requirements through engineering handoff, launch, and post-launch improvement.</p></article>
+        <article class="work-row"><span class="num">B</span><h3>Network evaluation</h3><p>Assessed networks and tokens; feasibility verdicts informed Investment Committee Go / No-Go decisions.</p></article>
+        <article class="work-row"><span class="num">C</span><h3>Agent-assisted testing</h3><p>Directed AI agents to design and run per-network RPC conformance tests to help size engineering effort; integrated agents into research, testing, and documentation workflows.</p></article>
+        <article class="work-row"><span class="num">D</span><h3>Technical translation</h3><p>Reviewed smart-contract governance risks, led client demos, supported deals, and wrote for engineering, sales, legal, and executive audiences.</p></article>
+      </div>
+      <div class="bridge"><h3>One possible customer-experience loop</h3><div class="flow"><div><small>01 / DEFINE</small><strong>Understand the change</strong></div><div><small>02 / TEST</small><strong>Reproduce the journey</strong></div><div><small>03 / EXPLAIN</small><strong>Update the guide</strong></div><div><small>04 / SUPPORT</small><strong>Offer a safe next step</strong></div><div><small>05 / LEARN</small><strong>Feed back to product</strong></div></div><p>A proposed approach to connect releases, education, and support—not a claim of having run Foundation’s CX operation.</p></div>
+    </section>
+    <section id="fit">
+      <div class="section-head"><div class="label">04 / Why Foundation</div><div><h2>Customer experience belongs inside the security model.</h2><p class="deck">Foundation’s focus on human authority, inspectable security, and a more approachable self-custody experience connects directly to this work.</p></div></div>
+      <div class="fit"><article><div class="label">01 / Bitcoin context</div><h3>Protocol-level curiosity</h3><p>Public work on vaults and covenant soft forks, with attention to the custody and user-security implications.</p></article><article><div class="label">02 / Product judgment</div><h3>Evidence before confidence</h3><p>Feasibility reviews, requirements, engineering handoffs, and documentation in regulated digital-asset custody.</p></article><article><div class="label">03 / AI workflow</div><h3>Useful automation, clear limits</h3><p>Experience integrating agents into research and testing, with a bias toward surfacing uncertainty and preserving human control.</p></article></div>
+      <aside class="honesty"><strong>Scope, stated plainly</strong><p>Experience is strongest in institutional product and protocol work. This draft does not claim ownership of a consumer support queue, ecommerce operations, or Foundation systems.</p></aside>
+    </section>
+    <section id="sources">
+      <div class="label">Public references</div>
+      <div class="sources"><span><a href="https://foundation.xyz/about" target="_blank" rel="noopener noreferrer">Foundation / About</a> · <a href="https://foundation.xyz/careers/head-of-customer-experience" target="_blank" rel="noopener noreferrer">Role description</a> · <a href="https://foundation.xyz/support" target="_blank" rel="noopener noreferrer">Support</a></span><span><a href="https://docs.foundation.xyz/prime/home" target="_blank" rel="noopener noreferrer">Passport Prime docs</a> · <a href="https://docs.foundation.xyz/developers/keyos" target="_blank" rel="noopener noreferrer">KeyOS security model</a> · <a href="https://docs.foundation.xyz/prime-safety-handling-support" target="_blank" rel="noopener noreferrer">Safety handling</a></span></div>
+      <p class="disclaimer">Independent, anonymous first draft for an application work sample. Not affiliated with Foundation and not Foundation policy. Public work is linked to source; experience descriptions are based on supplied resume material. The Elza typeface is loaded from Foundation’s public font URL and is not included in this repository.</p>
+    </section>
+  </div>
+  <footer class="shell"><span>Bitcoin · Custody · Product</span><span>Application work sample / draft 01</span></footer>
+</body>
+</html>
