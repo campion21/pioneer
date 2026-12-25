@@ -6,7 +6,7 @@ A small anonymous first draft focused on Bitcoin protocol communication, the Anc
 
 This draft references Foundation's public Home, About, Head of Customer Experience role, Passport Prime product page, Support Center, Foundation Docs home, Passport Prime home/setup/troubleshooting, FAQs, Safety Handling and Support, KeyOS security model, developer home, and public `llms.txt` / `llms-full.txt` indexes.
 
-Design choices follow Foundation's current public pages: near-black background, white/soft-gray text, muted copper accent, Elza headings and body font, restrained nav, and minimal card borders. The public Elza WOFF2 is loaded from `https://foundation.xyz/fonts/`; the font file is not bundled or redistributed. If Foundation changes its URL or cross-origin policy, system sans is the fallback.
+Design choices follow Foundation's current public pages: near-black background, white/soft-gray text, muted copper accent, Elza headings and system-sans body text, restrained nav, and minimal card borders. The public Elza WOFF2 is loaded from `https://foundation.xyz/fonts/`; the font file is not bundled or redistributed. If Foundation changes its URL or cross-origin policy, system sans is the fallback.
 
 ## Preview
 

@@ -21,7 +21,8 @@
       --line: #383431;
       --copper: #bd8977;
       --copper-bright: #d7a28e;
-      --font: Elza, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --display: Elza, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
     }
     * { box-sizing: border-box; }
@@ -39,7 +40,7 @@
     nav a { color: var(--soft); text-decoration: none; font-size: 12px; }
     .label { color: var(--copper-bright); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
     .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: end; padding: 98px 0 90px; }
-    h1 { font-size: clamp(56px, 8vw, 94px); font-weight: 500; line-height: .96; letter-spacing: -.065em; margin: 22px 0; max-width: 700px; }
+    h1 { font-family: var(--display); font-size: clamp(56px, 8vw, 94px); font-weight: 500; line-height: .96; letter-spacing: -.065em; margin: 22px 0; max-width: 700px; }
     h1 span { color: var(--copper-bright); }
     .intro { color: var(--soft); font-size: 17px; line-height: 1.65; max-width: 620px; margin: 0; }
     .hero-panel { border: 1px solid var(--line); background: linear-gradient(145deg, #1a1918, #111); padding: 25px; position: relative; overflow: hidden; min-height: 235px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -50,12 +51,12 @@
     .signal .shell { min-height: 48px; display: flex; gap: 18px; align-items: center; justify-content: space-between; color: var(--copper-bright); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
     section { padding: 76px 0; border-bottom: 1px solid #292624; }
     .section-head { display: grid; grid-template-columns: 180px 1fr; gap: 30px; margin-bottom: 33px; }
-    h2 { margin: 0; max-width: 760px; font-size: clamp(34px, 5vw, 53px); font-weight: 500; line-height: 1.04; letter-spacing: -.045em; }
+    h2 { font-family: var(--display); margin: 0; max-width: 760px; font-size: clamp(34px, 5vw, 53px); font-weight: 500; line-height: 1.04; letter-spacing: -.045em; }
     .deck { max-width: 660px; margin: 15px 0 0; color: var(--muted); line-height: 1.65; font-size: 14px; }
     .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     article.card { padding: 23px; border: 1px solid var(--line); background: var(--panel); min-height: 245px; display: flex; flex-direction: column; }
     .card-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
-    h3 { font-weight: 500; letter-spacing: -.025em; }
+    h3 { font-family: var(--display); font-weight: 500; letter-spacing: -.025em; }
     .card h3 { margin: 34px 0 10px; font-size: 25px; line-height: 1.12; }
     .card p { margin: 0 0 22px; color: var(--soft); font-size: 13px; line-height: 1.6; }
     .card-link { margin-top: auto; font-size: 11px; }
